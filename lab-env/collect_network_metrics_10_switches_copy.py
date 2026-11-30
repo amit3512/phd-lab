@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 INTERVAL = 5
-OUTPUT = Path("network_traffic_metrics_10switches.csv")
+OUTPUT = Path("network_traffic_metrics1.csv")
 
 PORTS = {
     "s1": ["v12a", "hostA-sw"],

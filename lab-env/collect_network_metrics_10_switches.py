@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 INTERVAL = 5
-OUTPUT = Path("network_traffic_metrics_10switches.csv")
+OUTPUT = Path("network_traffic_metrics1.csv")
 
 # Full 10-switch topology extracted directly from your OVS dump outputs
 PORTS = {
@@ -50,7 +50,7 @@ PORT_NAME = re.compile(r"^\s*(\d+)\(([^)]+)\):", re.MULTILINE)
 
 def run_command(args):
     return subprocess.run(
-        ["sudo", "-n", *args],
+        ["sudo", *args],
         capture_output=True, text=True, timeout=10, check=True
     ).stdout
 
