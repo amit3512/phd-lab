@@ -35,6 +35,7 @@ class EdgeIntelligenceRoute(app_manager.RyuApp):
 
         # Load the trained AI model bundle
         self.model_path = "model_built_updated.joblib"
+        # self.model_path = "model_built_py38.joblib" // because seedcomputer doesnot support numpy +2, python 3.10,module is built under numpy: 1.23.5 sklearn: 1.3.2 Python 3.8.10
         self.logger.info("Loading AI model from %s...", self.model_path)
         bundle = joblib.load(self.model_path)
         

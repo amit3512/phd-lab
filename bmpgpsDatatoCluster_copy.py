@@ -146,7 +146,8 @@ MQTT_PORT = 1883
 MQTT_TOPIC = "sensors/jetson1/data"
 
 JETSON1_INGRESS_HOST = "172.22.251.246"
-JETSON1_INGRESS_PORT = 80
+# JETSON1_INGRESS_PORT = 80 
+JETSON1_INGRESS_PORT = 32213
 JETSON1_INGRESS_HEADERS_HOST = "bmp280.local"
 INFLUX_TOKEN = "MJIpfTUBvtkh6xIG4m6sWjZvpZt62WMjmC2Oj3yw7GVPdqhXWIaR2TmZhxC0dk_Prgk1HTYeeal9qhP8eU-NfA=="
 BIND_IP = None  # None lets routing/Ryu choose the path; or set "10.71.0.2" / "10.91.0.2"
@@ -163,7 +164,9 @@ JETSON1_INGRESS_PATH = f"/influxdb-bmp280/api/v2/write?{_QUERY}"
 class FlexibleHTTPConnection(http.client.HTTPConnection):
     """HTTPConnection using default routing or an optional bound source IP."""
 
-    def __init__(self, host, port=80, timeout=5, source_address=None):
+    # def __init__(self, host, port=80, timeout=5, source_address=None):
+    def __init__(self, host, port=32213, timeout=5, source_address=None):
+
         super().__init__(host, port=port, timeout=timeout, source_address=source_address)
 
     def connect(self):

@@ -559,33 +559,64 @@ class EdgeIntelligenceRouteToCluster(app_manager.RyuApp):
         if prev_rev_edge:
             self._push_in_port_flow(start_dpid, list(prev_rev_edge.values())[0].get('dst_port'), host_a_port)
 
+    # def _get_switch_name(self, dpid):
+    #     dpid_hex = f"{dpid:016x}"
+    #     dpid_map = {
+    #         "00007a1bd8bb6b48": "s1",
+    #         "00001a13eb40ac47": "s2",
+    #         "00005efd9808bf40": "s3",
+    #         "0000466d71889345": "s4",
+    #         "000056840d17ba4b": "s5",
+    #         "0000d68e7db3364a": "s6",
+    #         "0000365f39d3264f": "s7",
+    #         "00008285b78e624a": "s8",
+    #         "000056a30290de49": "s9",
+    #         "000096dcc482f447": "s10",
+    #     }
+    #     return dpid_map.get(dpid_hex, f"s{dpid}")
+
+    # def _get_dpid_by_name(self, name):
+    #     name_map = {
+    #         "s1": 0x7a1bd8bb6b48,
+    #         "s2": 0x1a13eb40ac47,
+    #         "s3": 0x5efd9808bf40,
+    #         "s4": 0x466d71889345,
+    #         "s5": 0x56840d17ba4b,
+    #         "s6": 0xd68e7db3364a,
+    #         "s7": 0x365f39d3264f,
+    #         "s8": 0x8285b78e624a,
+    #         "s9": 0x56a30290de49,
+    #         "s10": 0x96dcc482f447,
+    #     }
+    #     return name_map.get(name)
+
     def _get_switch_name(self, dpid):
         dpid_hex = f"{dpid:016x}"
         dpid_map = {
-            "00007a1bd8bb6b48": "s1",
-            "00001a13eb40ac47": "s2",
-            "00005efd9808bf40": "s3",
-            "0000466d71889345": "s4",
-            "000056840d17ba4b": "s5",
-            "0000d68e7db3364a": "s6",
-            "0000365f39d3264f": "s7",
-            "00008285b78e624a": "s8",
-            "000056a30290de49": "s9",
-            "000096dcc482f447": "s10",
+            "0000521cbe491a49": "s1",
+            "0000ea0a296ce64f": "s2",
+            "00004e83af52d94f": "s3",
+            "000066d412b1d844": "s4",
+            "0000da977700be4f": "s5",
+            "000096408ab3e047": "s6",
+            "0000deaba710774d": "s7",
+            "0000ee797b11d64b": "s8",
+            "00003ef5535ea644": "s9",
+            "00009ae9f9d1604a": "s10",
         }
         return dpid_map.get(dpid_hex, f"s{dpid}")
 
     def _get_dpid_by_name(self, name):
         name_map = {
-            "s1": 0x7a1bd8bb6b48,
-            "s2": 0x1a13eb40ac47,
-            "s3": 0x5efd9808bf40,
-            "s4": 0x466d71889345,
-            "s5": 0x56840d17ba4b,
-            "s6": 0xd68e7db3364a,
-            "s7": 0x365f39d3264f,
-            "s8": 0x8285b78e624a,
-            "s9": 0x56a30290de49,
-            "s10": 0x96dcc482f447,
+            "s1": 0x521cbe491a49,
+            "s2": 0xea0a296ce64f,
+            "s3": 0x4e83af52d94f,
+            "s4": 0x66d412b1d844,
+            "s5": 0xda977700be4f,
+            "s6": 0x96408ab3e047,
+            "s7": 0xdeaba710774d,
+            "s8": 0xee797b11d64b,
+            "s9": 0x3ef5535ea644,
+            "s10": 0x9ae9f9d1604a,
         }
         return name_map.get(name)

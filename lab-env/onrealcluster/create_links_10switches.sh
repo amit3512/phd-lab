@@ -31,7 +31,7 @@ create_veth v23a v23b
 create_veth v34a v34b
 create_veth v47a v47b
 create_veth v56a v56b
-create_veth v64a v64b
+create_veth v46a v46b
 create_veth v25a v25b
 
 # 2. Create OVS switches (bridges s1 through s10 with netdev datapath & controller)
@@ -72,8 +72,8 @@ run_ovs -- --may-exist add-port s4 v47a \
         -- --may-exist add-port s7 v47b
 run_ovs -- --may-exist add-port s5 v56a \
         -- --may-exist add-port s6 v56b
-run_ovs -- --may-exist add-port s6 v64a \
-        -- --may-exist add-port s4 v64b
+run_ovs -- --may-exist add-port s4 v46a \
+        -- --may-exist add-port s6 v46b
 run_ovs -- --may-exist add-port s2 v25a \
         -- --may-exist add-port s5 v25b
 

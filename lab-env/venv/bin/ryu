@@ -1,10 +1,6 @@
-#!/home/jetson6/phd/lab-env/venv/bin/python3
-# PBR Generated from 'console_scripts'
-
+#!/home/student/phd/phd-lab/lab-env/venv/bin/python
 import sys
-
 from ryu.cmd.ryu_base import main
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
     sys.exit(main())
