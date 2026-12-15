@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: speed-tracker
+  labels:
+    app: speed-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: speed-tracker
+  template:
+    metadata:
+      labels:
+        app: speed-tracker
+    spec:
+      containers:
+      - name: speed-tracker
+        image: amitshrestha635/phd-lab:speed_tracker-v1
+        imagePullPolicy: Always
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        - name: LISTEN_PORT
+          value: "9999"
+        - name: MQTT_BROKER
+          value: "172.22.251.253"
+        ports:
+        - containerPort: 9999
+          protocol: UDP
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: speed-tracker-service
+spec:
+  selector:
+    app: speed-tracker
+  ports:
+  - name: udp-telemetry
+    protocol: UDP
+    port: 9999
+    targetPort: 9999
+  type: ClusterIP

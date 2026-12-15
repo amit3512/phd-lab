@@ -22,6 +22,8 @@ def process_gps(data: GPSData):
     
     # Real-time processing logic example (e.g., speed check / alert)
     is_speeding = data.speed > 80.0
+    # is_speeding = data.speed > 80.0
+
     
     # Print to container logs (viewable via `kubectl logs`)
     print(f"[{processed_time}] GPS Received -> Lat: {data.latitude}, Lon: {data.longitude}, Speed: {data.speed}")
