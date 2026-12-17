@@ -168,9 +168,11 @@ SRC_IFACE = "s1-src"
 SRC_MAC = bytes.fromhex("ba9a459ef47f")
 DST_MAC = bytes.fromhex("020000000702")
 SRC_IP = "10.77.1.1"
-DEFAULT_PORT = 9999
+# DEFAULT_PORT = 9999
+DEFAULT_PORT = 80
 
-INGRESS_CACHE_FILE = "/home/student/ingress_cache1.json"
+
+INGRESS_CACHE_FILE = "/home/student/ingress_cache2.json"
 CACHE_POLL_SEC = 0.5
 
 MQTT_BROKER = "127.0.0.1"

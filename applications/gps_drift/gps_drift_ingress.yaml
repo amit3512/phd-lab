@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gps-drift-ingress
+  namespace: default
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: gps-drift.local
+      http:
+        paths:
+          - path: /gps
+            pathType: Exact
+            backend:
+              service:
+                name: gps-drift-service
+                port:
+                  number: 8000
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: gps-drift-service
+                port:
+                  number: 8000
+

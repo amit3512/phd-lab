@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: weather-analyzer-ingress
+  namespace: default
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: weather-analyzer.local
+      http:
+        paths:
+          - path: /weather
+            pathType: Exact
+            backend:
+              service:
+                name: weather-analyzer-service
+                port:
+                  number: 8000
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: weather-analyzer-service
+                port:
+                  number: 8000
+          - path: /reset
+            pathType: Exact
+            backend:
+              service:
+                name: weather-analyzer-service
+                port:
+                  number: 8000
+
